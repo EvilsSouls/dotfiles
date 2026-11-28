@@ -4,4 +4,5 @@ if vim.g.neovide then
   vim.g.neovide_hide_mouse_when_typing = true
   vim.g.neovide_theme = 'auto'
   vim.g.neovide_highlight_matching_pair = true
+  -- vim.g.neovide_normal_opacity = 0.6
 end

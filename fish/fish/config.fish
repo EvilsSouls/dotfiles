@@ -1,6 +1,17 @@
 # TODO: Add more fzf keybinds, change it so that it can also display images and maybe make the changes all new fish changes its own plugin / fork another one
 # TODO: Also maybe add git keybind shortcuts https://github.com/joseluisq/gitnow
 
+# Set Environmental Variables
+
+set -gx TMPDIR /tmp
+set -gx XDG_CONFIG_HOME $HOME/.config
+set -gx XDG_CACHE_HOME $HOME/.cache
+set -gx XDG_DATA_HOME $HOME/.local/share
+set -gx XDG_STATE_HOME $HOME/.local/state
+
+set -gx TERMINAL kitty
+set -gx BROWSER floorp
+
 if status is-interactive
     # Commands to run in interactive sessions can go here
 
@@ -27,7 +38,7 @@ end
 set -gx FZF_DEFAULT_COMMAND 'fd --max-depth 12 --strip-cwd-prefix --hidden --follow --exclude .git'
 set fzf_diff_highlighter delta --paging=never --width=20
 set fzf_preview_dir_cmd eza --all
-set fzf_fd_opts --hidden --follow --max-depth --exclude .git 10
+set fzf_fd_opts --hidden --follow --max-depth 12 --exclude .git
 
 # --- eza ---
 alias ls='eza --hyperlink --group-directories-first' # Alias the ls command to instead use eza

@@ -17,6 +17,9 @@ vim.api.nvim_create_autocmd('BufWinEnter', {
   end,
 })
 
+-- vim.keymap.set('n', '<Esc>', ':nohl<CR>', { desc = 'Remove Highlights until next Search Pattern' })
+vim.keymap.set('n', '<Esc>', vim.cmd.nohl, { desc = 'Remove Highlights until next Search Pattern' })
+
 -- H and L are a lot more ergonomical than ^ and 0
 vim.keymap.set('', 'H', '^')
 vim.keymap.set('', 'L', '$')
@@ -39,10 +42,6 @@ vim.keymap.set('', '<C-d>', '<C-d>zz')
 -- Don't leave visual mode when changing indent
 vim.keymap.set('x', '>', '>gv', { noremap = true })
 vim.keymap.set('x', '<', '<gv', { noremap = true })
-
--- Swap ; and :
-vim.keymap.set({ 'n', 'x' }, ':', ';', { noremap = true })
-vim.keymap.set({ 'n', 'x' }, ';', ':', { noremap = true })
 
 -- Buffer Navigation
 

@@ -20,19 +20,19 @@ local TREESITTER_LANGUAGES = {
   'gitcommit',
   'typst',
   'kdl',
-  'ron'
+  'ron',
 }
 
 return {
   {
-    "nvim-treesitter/nvim-treesitter",
+    'nvim-treesitter/nvim-treesitter',
     lazy = false,
     build = ':TSUpdate',
     dependencies = {
-      {'nvim-treesitter/nvim-treesitter-context', opts = { max_lines = 8, mode = 'topline' }}
+      { 'nvim-treesitter/nvim-treesitter-context', opts = { max_lines = 8, mode = 'topline' } },
     },
-    config = function ()
-      require('nvim-treesitter').setup({})
+    config = function()
+      require('nvim-treesitter').setup {}
 
       require('nvim-treesitter').install(TREESITTER_LANGUAGES)
 
@@ -42,26 +42,28 @@ return {
       vim.api.nvim_create_autocmd('FileType', {
         pattern = TREESITTER_LANGUAGES,
         callback = function()
-          -- Treesitter Folding
-          vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-          vim.wo[0][0].foldmethod = 'expr'
-
           -- Treesitter Highlighting
           vim.treesitter.start()
+
+          if vim.wo[0][0].foldmethod ~= 'marker' then
+            -- Treesitter Folding
+            vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+            vim.wo[0][0].foldmethod = 'expr'
+          end
 
           -- Treesitter indentation
           vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end,
       })
-    end
+    end,
   },
 
   ---@todo: Actually configure text objects, to more efficiently navigate a buffer
   {
-    "nvim-treesitter/nvim-treesitter-textobjects",
+    'nvim-treesitter/nvim-treesitter-textobjects',
     opts = {},
-    init = function ()
+    init = function()
       vim.g.no_plugin_maps = true
-    end
-  }
+    end,
+  },
 }

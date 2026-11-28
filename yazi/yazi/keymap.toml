@@ -9,7 +9,7 @@ run  = "plugin gridview"
 desc = "Grid view"
 
 [[mgr.prepend_keymap]]
-on = [ ".", "s" ]
+on = [ "g", "s" ]
 run  = "plugin what-size"
 desc = "Calc size of selection or cwd" 
 

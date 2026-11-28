@@ -43,3 +43,6 @@ vim.o.laststatus = 3
 -- More intuitive splitting
 vim.o.splitright = true
 vim.o.splitbelow = true
+
+-- Enable support for .nvim.lua files
+vim.o.exrc = true

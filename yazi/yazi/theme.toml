@@ -24,6 +24,9 @@
 [flavor]
 dark = "flexoki-dark"
 
+[app]
+overall = { bg = "#000000" } # Transparent Background
+
 [filetype]
 rules = [
   # Media Files

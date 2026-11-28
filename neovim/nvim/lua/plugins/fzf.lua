@@ -24,7 +24,7 @@ return {
         desc = 'Resume last query',
       },
       {
-        '<leader>c',
+        '<leader>z',
         function()
           require('fzf-lua').zoxide()
         end,
